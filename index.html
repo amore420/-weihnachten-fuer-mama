@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachten für Mama ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+color:white;
+background:linear-gradient(180deg,#071d19,#123d32,#071d19);
+text-align:center;
+}
+header{padding:75px 20px 45px}
+h1{font-size:clamp(38px,9vw,75px);margin:15px 0;color:#f5dba0}
+.gold{color:#e9c77e}
+p{line-height:1.8;font-size:18px}
+section{padding:45px 22px;max-width:750px;margin:auto}
+.card{
+background:#ffffff12;
+border:1px solid #d8bd7960;
+border-radius:22px;
+padding:30px;
+margin:25px auto;
+box-shadow:0 10px 40px #0004;
+}
+button{
+background:#d6b66e;color:#17251c;
+border:0;border-radius:30px;
+padding:15px 27px;font-size:17px;
+margin:12px;cursor:pointer;
+}
+.tree{font-size:65px;margin:20px}
+footer{padding:40px;color:#d9c99d}
+.snow{position:fixed;top:-20px;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="gold">✦ EIN GANZ BESONDERES WEIHNACHTSFEST ✦</div>
+<div class="tree">🎄</div>
+<h1>Für meine Mama</h1>
+<p class="gold">Ein kleines Weihnachtswunder, nur für dich.</p>
+<button onclick="document.getElementById('liebe').scrollIntoView({behavior:'smooth'})">
+Dein Geschenk öffnen ❤️
+</button>
+</header>
+
+<section id="liebe">
+<div class="card">
+<h2 class="gold">Liebe Mama,</h2>
+<p>
+Weihnachten ist die Zeit der Liebe, der Wärme und der Menschen,
+die unser Leben besonders machen.
+</p>
+<p>
+Ich möchte dir mit dieser kleinen Überraschung zeigen,
+wie wichtig du für mich bist.
+</p>
+<p class="gold">Danke, dass es dich gibt. ❤️</p>
+</div>
+
+<div class="card">
+<h2>✨ Ein Wunsch für dich ✨</h2>
+<p>
+Ich wünsche dir wunderschöne Weihnachten,
+viel Glück, Gesundheit und ganz viele
+Momente, die dich glücklich machen.
+</p>
+<div style="font-size:45px">❤️ 🎁 ⭐</div>
+</div>
+
+<div class="card">
+<h2 class="gold">Von Herzen</h2>
+<p>
+Diese kleine Website habe ich extra für dich gemacht.
+Jede Kleinigkeit soll dich daran erinnern,
+wie lieb ich dich habe.
+</p>
+<h2>Frohe Weihnachten, Mama! ❤️</h2>
+</div>
+</section>
+
+<footer>
+Mit ganz viel Liebe gemacht ❤️<br>
+Weihnachten 2026
+</footer>
+
+<script>
+for(let i=0;i<35;i++){
+let s=document.createElement('div');
+s.className='snow';
+s.textContent='❄';
+s.style.left=Math.random()*100+'%';
+s.style.animationDuration=(5+Math.random()*9)+'s';
+s.style.animationDelay=Math.random()*8+'s';
+s.style.opacity=Math.random();
+s.style.fontSize=(10+Math.random()*15)+'px';
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
