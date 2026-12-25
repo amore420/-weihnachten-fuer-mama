@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09251c">
+<title>Dein Geschenk öffnen</title>
+<style>
+:root{--green:#09251c;--green2:#123b2c;--gold:#d8b45b;--gold2:#f8e6a5;--cream:#fff8e9;--ink:#243329}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{background:radial-gradient(ellipse at 50% 20%,#174633 0,#0b2c21 48%,#061a14 100%);color:var(--cream);overflow-x:hidden}
+button{font:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.flake{position:absolute;top:-30px;color:#fff9e8;text-shadow:0 0 8px #fff;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.screen{min-height:100svh;width:100%;display:none;align-items:center;justify-content:center;padding:34px 18px;position:relative}
+.screen.active{display:flex;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.panel{width:min(720px,100%);text-align:center;position:relative;z-index:2}
+.gold{color:var(--gold2)}
+.main-button{border:1px solid #f5dc91;background:linear-gradient(135deg,#f5df9b,#b98b32 48%,#f8e6a5);color:#183126;border-radius:999px;padding:15px 28px;font-weight:bold;letter-spacing:.02em;box-shadow:0 8px 28px #0006,inset 0 1px #fff9;cursor:pointer;transition:transform .2s,filter .2s}
+.main-button:active{transform:scale(.97)}
+.main-button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.tree-wrap{width:min(82vw,460px);margin:0 auto 20px;filter:drop-shadow(0 0 18px #d8b45b55)}
+.tree-wrap svg{width:100%;height:auto;overflow:visible}
+.tree-line{fill:none;stroke:#cba64d;stroke-width:1.6;stroke-linecap:round;opacity:.9}
+.tree-dot{fill:#f4d77e;filter:drop-shadow(0 0 5px #f4d77e)}
+.star{fill:#fff0b5;filter:drop-shadow(0 0 12px #f6d77e)}
+h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:12px 0 28px;color:var(--gold2);letter-spacing:.03em}
+.book-scene{width:min(900px,100%);perspective:1800px;margin:0 auto}
+.book{position:relative;width:100%;min-height:520px;display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 22px 30px #0008)}
+.book:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,#9d895f,#f4e5c4 35%,#9b8150 70%,#57482e);z-index:3;border-radius:4px}
+.page{background:linear-gradient(110deg,#fff9eb,#f2e4c9);color:var(--ink);padding:clamp(22px,5vw,48px);min-height:520px;text-align:left;box-shadow:inset 0 0 28px #8b6a3430;position:relative}
+.page.left{border-radius:8px 0 0 8px}
+.page.right{border-radius:0 8px 8px 0}
+.page h2{text-align:center;color:#8b6927;font-size:clamp(1.35rem,4vw,2rem);font-weight:normal;margin:0 0 25px}
+.letter{font-size:clamp(.98rem,2.1vw,1.12rem);line-height:1.68;white-space:pre-line}
+.page-turn{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;z-index:5;pointer-events:none}
+.page-turn .turn-front,.page-turn .turn-back{position:absolute;inset:0;background:linear-gradient(100deg,#fff9eb,#f0dfbd);backface-visibility:hidden;border:1px solid #dfcfad;box-shadow:0 8px 25px #38270f30}
+.page-turn .turn-back{transform:rotateY(180deg);background:linear-gradient(100deg,#f1e2c4,#fff9eb)}
+.book.turning .page-turn{animation:turnPage 1.15s cubic-bezier(.55,.08,.28,.98) forwards}
+@keyframes turnPage{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+.book-actions{text-align:center;margin:24px 0 0}
+.music-card{max-width:620px;margin:auto;padding:34px 24px;border:1px solid #cba64d88;border-radius:24px;background:linear-gradient(145deg,#123b2cdd,#071d16ee);box-shadow:0 20px 60px #0006}
+.music-icon{font-size:54px;color:var(--gold2);margin-bottom:14px}
+.music-card p{line-height:1.6;color:#eee2c4}
+.music-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ticket-wrap{width:min(760px,100%);padding:18px}
+.ticket{position:relative;color:#3a2a0c;background:linear-gradient(120deg,#9c7022 0%,#f8e8a4 13%,#c89b3f 27%,#fff0b0 43%,#b78328 60%,#f6df91 78%,#a97925 100%);padding:clamp(22px,5vw,42px);border:3px solid #f7e6a1;outline:1px solid #8e6825;box-shadow:0 18px 50px #0008,inset 0 0 0 5px #d6b45e,inset 0 0 35px #fff8;border-radius:12px;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#0b2b20;transform:translateY(-50%);box-shadow:inset 0 0 0 2px #c79c43}
+.ticket:before{left:-17px}.ticket:after{right:-17px}
+.ticket-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.75rem;letter-spacing:.16em;font-weight:bold}
+.ticket h2{text-align:center;font-size:clamp(1.8rem,6vw,3rem);margin:22px 0 16px;font-weight:normal;color:#52390e;text-shadow:0 1px #fff9}
+.ticket-photo{height:clamp(100px,25vw,170px);border:2px solid #9b742d;border-radius:8px;margin:0 auto 18px;max-width:420px;overflow:hidden;background:linear-gradient(135deg,#314a32,#e3bd68);display:flex;align-items:center;justify-content:center}
+.ticket-photo img{width:100%;height:100%;object-fit:cover}
+.ticket-photo span{font-size:2rem;color:#fff4ce;text-shadow:0 2px 8px #0008}
+.ticket-main{text-align:center;font-size:clamp(1.6rem,5vw,2.3rem);font-weight:bold;margin:8px 0}
+.ticket-sub{text-align:center;font-size:1.08rem;margin:5px 0}
+.ticket-small{text-align:center;font-size:.78rem;line-height:1.45;margin:18px auto;max-width:520px}
+.ticket-promise{text-align:center;font-size:clamp(1rem,3.5vw,1.35rem);font-weight:bold;margin:20px 0}
+.ticket-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #76551c;padding-top:14px;font-size:.78rem;font-weight:bold;letter-spacing:.06em}
+.ticket-shine{position:absolute;inset:-60% -30%;background:linear-gradient(110deg,transparent 42%,#fff7 49%,transparent 56%);transform:translateX(-100%);animation:shine 6s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@media(max-width:650px){.book{grid-template-columns:1fr;min-height:0}.book:before{display:none}.page{min-height:0;padding:26px 23px}.page.left{display:none}.page.right{border-radius:8px}.page-turn{display:none}.letter{font-size:1rem}.screen{padding:25px 14px}.ticket-wrap{padding:6px}.ticket{padding:22px 18px}.ticket-top{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<main>
+<section class="screen active" id="home">
+  <div class="panel">
+    <div class="tree-wrap" aria-label="Weihnachtsbaum aus goldenen Punkten und Linien">
+      <svg viewBox="0 0 420 480" role="img">
+        <path class="tree-line" d="M210 42 L104 190 L316 190 Z M210 100 L65 285 L355 285 Z M210 170 L30 380 L390 380 Z"/>
+        <path class="tree-line" d="M210 42 L210 408 M104 190 L316 190 M65 285 L355 285 M30 380 L390 380"/>
+        <path class="tree-line" d="M210 42 L316 190 L65 285 L390 380 M210 42 L104 190 L355 285 L30 380"/>
+        <path class="tree-line" d="M210 408 L210 455 M180 455 H240"/>
+        <path class="star" d="M210 5 L218 27 L241 28 L223 42 L229 64 L210 51 L191 64 L197 42 L179 28 L202 27 Z"/>
+        <g id="treeDots"></g>
+      </svg>
+    </div>
+    <button class="main-button" onclick="showScreen('letter')">Dein Geschenk öffnen ❤️</button>
+  </div>
+</section>
+
+<section class="screen" id="letter">
+  <div class="panel">
+    <div class="book-scene">
+      <div class="book" id="book">
+        <div class="page left"></div>
+        <div class="page right">
+          <h2>Ein paar Worte von Herzen</h2>
+          <div class="letter">Mama, manchmal sage ich viel zu selten Danke.
+
+Ich weiß, dass ich es dir und unserer Familie nicht immer leicht mache. Oft bin ich schlecht gelaunt, schnell genervt oder zeige nicht gerade, wie lieb ich euch habe. Dabei sehe ich vielleicht viel zu selten, wie viel du jeden Tag für uns machst.
+
+Du versuchst immer, alles zusammenzuhalten, gute Laune zu verbreiten und für jeden da zu sein. Selbst wenn Papa und ich uns streiten, bist du da und versuchst, alles wieder in Ordnung zu bringen.
+
+Ich glaube, ich konzentriere mich viel zu oft auf meine schlechte Laune und vergesse dabei, dir zu zeigen, wie dankbar ich eigentlich bin.
+
+Deshalb möchte ich dir einfach sagen: Danke für alles, was du machst, für deine Geduld und dafür, dass du immer für mich da bist. Auch wenn ich es nicht immer zeigen kann, habe ich dich unglaublich lieb. ❤️</div>
+        </div>
+        <div class="page-turn"><div class="turn-front"></div><div class="turn-back"></div></div>
+      </div>
+    </div>
+    <div class="book-actions"><button class="main-button" onclick="showScreen('music')">Weiter</button></div>
+  </div>
+</section>
+
+<section class="screen" id="music">
+  <div class="panel music-card">
+    <div class="music-icon">♫</div>
+    <h1>Ein bisschen Weihnachtsmusik</h1>
+    <p>Ein Weihnachtsklassiker für dich. Drücke auf Wiedergabe, um Jingle Bells zu hören.</p>
+    <audio id="song" preload="none" src="jingle-bells.mp3"></audio>
+    <div class="music-controls">
+      <button class="main-button" id="playBtn" onclick="toggleMusic()">▶ Wiedergabe</button>
+      <button class="main-button" onclick="stopMusic()">■ Stop</button>
+    </div>
+    <p id="audioStatus" aria-live="polite">Lege die Audiodatei <b>jingle-bells.mp3</b> neben diese index.html-Datei.</p>
+    <button class="main-button" onclick="showScreen('voucher')">Weiter zum Gutschein</button>
+  </div>
+</section>
+
+<section class="screen" id="voucher">
+  <div class="ticket-wrap">
+    <article class="ticket">
+      <div class="ticket-shine"></div>
+      <div class="ticket-top"><span>EXKLUSIV FÜR MAMA</span><span>3× EINLÖSBAR</span></div>
+      <h2>Ein Gutschein für dich</h2>
+      <div class="ticket-photo">
+        <img src="essen.jpg" alt="Leckeres Essen auf einem gedeckten Tisch" onerror="this.style.display='none'">
+        <span>♥</span>
+      </div>
+      <div class="ticket-main">3× Kochen</div>
+      <p class="ticket-sub">Drei Gerichte deiner Wahl</p>
+      <p class="ticket-sub"><b>(außer Sauerkraut)</b></p>
+      <p class="ticket-small">Dieser Gutschein beinhaltet ausdrücklich, dass ich diesmal nicht schlafe, sondern wirklich koche.</p>
+      <p class="ticket-promise">Auf diesen Gutschein kannst du dich verlassen. ❤️</p>
+      <div class="ticket-bottom"><span>3 EINLÖSUNGEN</span><span>MIT LIEBE FÜR MAMA</span></div>
+    </article>
+    <p style="text-align:center;color:#f5e5b7;margin:18px 0 0">Du kannst diesen Gutschein jetzt als Screenshot speichern. ❤️</p>
+  </div>
+</section>
+</main>
+
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<75;i++){
+  const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*15)+'px';
+  f.style.animationDuration=(8+Math.random()*17)+'s';f.style.animationDelay=(-Math.random()*22)+'s';
+  f.style.setProperty('--drift',(Math.random()*140-70)+'px');snow.appendChild(f);
+}
+const dots=document.getElementById('treeDots');
+for(let i=0;i<105;i++){
+  const y=55+Math.random()*350, width=(y-35)*.48, x=210+(Math.random()*2-1)*width;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',Math.random()*2.2+1);
+  c.setAttribute('class','tree-dot');c.style.opacity=.45+Math.random()*.55;dots.appendChild(c);
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id!=='music') document.getElementById('song').pause();
+}
+const song=document.getElementById('song'),playBtn=document.getElementById('playBtn'),statusEl=document.getElementById('audioStatus');
+async function toggleMusic(){
+  if(song.paused){
+    try{await song.play();playBtn.textContent='Ⅱ Pause';statusEl.textContent='Jingle Bells wird abgespielt.'}
+    catch(e){statusEl.textContent='Die Audiodatei wurde nicht gefunden. Bitte jingle-bells.mp3 in denselben Ordner wie index.html legen.'}
+  }else{song.pause();playBtn.textContent='▶ Wiedergabe';statusEl.textContent='Musik pausiert.'}
+}
+function stopMusic(){song.pause();song.currentTime=0;playBtn.textContent='▶ Wiedergabe';statusEl.textContent='Musik angehalten.'}
+song.addEventListener('ended',()=>{playBtn.textContent='▶ Wiedergabe';statusEl.textContent='Das Lied ist zu Ende.'});
+</script>
+</body>
+</html>
